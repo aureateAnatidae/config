@@ -1,0 +1,113 @@
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    // "height": 22, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 0, // Gaps between modules (px)
+    // Choose the order of the modules
+    "modules-left": ["hyprland/workspaces", "cpu", "memory", "temperature", "battery", "network"],
+    "modules-center": [],
+    "modules-right": ["wireplumber", "backlight" , "clock"],
+    "margin-bottom": 0,
+	"margin-top": 4,
+	"margin-left": 4,
+	"margin-right": 4 ,
+    // Modules configuration
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4, 5, 6]
+        }
+    },
+    // "river/window": {
+	// "format": "    {}",
+	// "max-length": 180
+ //    },
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 2,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+    },
+    "clock": {
+        "timezone": "America/Edmonton",
+	"format": "{:%H:%M:%S}",
+        "format-alt": "{:%Y/%m/%d}",
+	"interval": 1
+   },
+    "cpu": {
+        "format": "CPU {usage}",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "MEM {}"
+    },
+    "temperature": {
+        "format": "TMP {temperatureC}"
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "LUM {percent}"
+    },
+    "battery": {
+        "format-discharging": "BAT {capacity}",
+	"format-plugged": "MAX! {capacity}",
+        "format-charging": "CHR {capacity}"
+    },
+    "network": {
+        // "interface": "wlan0", // (Optional) To force the use of this interface
+        "format-wifi": "WiFi {essid} OK!",
+        "format-ethernet": "ETH {ipaddr}/{cidr} OK!",
+        "tooltip-format": "UP {bandwidthUpBits} DOWN {bandwidthDownBits}",
+        "format-linked": "{ifname}",
+        "format-disconnected": "{ifname} DC!",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "wireplumber": {
+        "format": "VOL {volume}",
+	"format-muted": "MUT {volume}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "custom/media": {
+        "format": "{icon} {}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+            "spotify": "",
+            "default": "🎜"
+        },
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+    "custom/clock": {
+        "exec": "date '+%H:%M:%S'",
+        "interval": 1,
+}
+}
+

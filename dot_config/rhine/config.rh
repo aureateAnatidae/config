@@ -1,0 +1,204 @@
+\env {
+    SDL_VIDEODRIVER wayland,x11
+    QT_QPA_PLATFORM wayland
+    ELECTRON_OZONE_PLATFORM_HINT wayland
+    QT_QPA_PLATFORMTHEME qt6ct
+    GTK_CSD 0
+    XDG_CURRENT_DESKTOP wlr
+    # XDG_SESSION_TYPE wayland
+    # XDG_SESSION_DESKTOP river
+}
+
+workspacerules []
+
+layout_config {
+    bsp {
+        # split_override 1, 1
+        smart_gaps false
+        gaps 3
+    }
+    scrolling {
+        gaps 0
+        initial_width 0.5
+        center_only_one true
+        presets 0.33333, 0.5, 0.66667
+    }
+    monocle {
+        gaps 0
+    }
+}
+
+animations {
+    move {
+        duration 0
+        easing bounceOut
+    }
+    resize {
+        duration 0
+        easing bounceOut
+    }
+    workspace {
+        duration 0
+        easing elasticOut, amplitude=0.005, period=0.5
+    }
+}
+
+xcursor {
+    theme Adwaita
+    size 24
+}
+
+keybinds [
+    super, q, close, Focus
+    super+shift, m, exit
+    super, Escape, pointerOp, xkill
+    super+shift, Return, launch, ghostty
+    none, Print, launch, grim - | tee ~/scrotes/$(date +%F_%T).png | wl-copy
+    shift, Print, launch, grim -g "$(slurp)" - | tee /tmp/rscrt.png | wl-copy
+
+    none, XF86AudioRaiseVolume,	launch, wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+
+    none, XF86AudioLowerVolume,	launch, wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-
+    none, XF86AudioMute,	launch, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+    none, XF86AudioMedia, 	launch, playerctl play-pause
+    none, XF86AudioPlay, 	launch, playerctl play-pause
+    none, XF86AudioPrev,	launch, playerctl previous
+    none, XF86AudioNext,	launch, playerctl next
+
+    none, XF86MonBrightnessUp,		launch,	brightnessctl s +5%
+    none, XF86MonBrightnessDown,	launch, brightnessctl s 5%-
+
+    super, f, fullscreen, toggle, Focus
+    super, Tab, focusWorkspace, PrevActive
+    super, v, floating, toggle, Focus
+    super, s, layoutCommand, bsp, changeSplit
+    super+shift, s, layoutCommand, bsp, swapAllSplits
+    none, F12, overlay, toggle, -1
+    super, F12, sendToWorkspace, -1
+
+    super, h, moveFocus, Left
+    super, l, moveFocus, Right
+    super, j, moveFocus, Down
+    super, k, moveFocus, Up
+
+    super, Left, moveFocus, Left
+    super, Right, moveFocus, Right
+    super, Down, moveFocus, Down
+    super, Up, moveFocus, Up
+
+    ctrl+super, Left, focusWorkspace, Previous
+    ctrl+super, Right, focusWorkspace, Next
+
+    super+shift, h, moveWindow, Left
+    super+shift, l, moveWindow, Right
+    super+shift, j, moveWindow, Down
+    super+shift, k, moveWindow, Up
+
+    super+shift, Left, moveWindow, Left
+    super+shift, Right, moveWindow, Right
+    super+shift, Down, moveWindow, Down
+    super+shift, Up, moveWindow, Up
+
+    super, 1, focusWorkspace, 0
+    super, 2, focusWorkspace, 1
+    super, 3, focusWorkspace, 2
+    super, 4, focusWorkspace, 3
+    super, 5, focusWorkspace, 4
+    super, 6, focusWorkspace, 5
+    super, 7, focusWorkspace, 6
+    super, 8, focusWorkspace, 7
+    super, 9, focusWorkspace, 8
+    super, 0, focusWorkspace, 9
+
+    super+shift, 1, sendToWorkspace, 0
+    super+shift, 2, sendToWorkspace, 1
+    super+shift, 3, sendToWorkspace, 2
+    super+shift, 4, sendToWorkspace, 3
+    super+shift, 5, sendToWorkspace, 4
+    super+shift, 6, sendToWorkspace, 5
+    super+shift, 7, sendToWorkspace, 6
+    super+shift, 8, sendToWorkspace, 7
+    super+shift, 9, sendToWorkspace, 8
+    super+shift, 0, sendToWorkspace, 9
+
+//    super+ctrl, 1, sendToWorkspace, 0
+//    super+ctrl, 2, sendToWorkspace, 1
+//    super+ctrl, 3, sendToWorkspace, 2
+//    super+ctrl, 4, sendToWorkspace, 3
+//    super+ctrl, 5, sendToWorkspace, 4
+//    super+ctrl, 6, sendToWorkspace, 5
+//    super+ctrl, 7, sendToWorkspace, 6
+//    super+ctrl, 8, sendToWorkspace, 7
+//    super+ctrl, 9, sendToWorkspace, 8
+//    super+ctrl, 0, sendToWorkspace, 9
+
+    super, t, pin, enable, Focus
+    super+shift, t, pin, disable, Focus
+]
+
+pointer_binds [
+    super      , Left, pointerOp, move
+    super+shift, Left, pointerOp, resize
+]
+
+
+window_management {
+    focus_follows_pointer false
+    pointer_follows_focus false
+    float_move 0.1
+    border {
+        width 3
+            colours {
+                //pinned rgb8, 0xB0, 0xA0, 0x40
+                //focus hex, 93a1a1
+                //inactive hex, 586375
+            }
+    }
+}
+
+windowrules []
+
+
+startup [
+    dbus-update-activation-environment --all --systemd
+    waybar
+    channel
+    swaybg -o eDP-1 -c FFFFFF -i ~/Images/EEG_10-10_system_with_additional_information.svg
+    swaybg -o DP-4 -i ~/Images/kino.jpg
+    ghostty
+]
+
+# requires https://codeberg.org/Sivecano/channel
+input {
+    profiles {
+        keyboard {
+            keyboard {
+                layout us
+                repeat {
+                    rate 50
+                    delay 180
+                }
+            }
+        }
+
+
+        trackpad {
+            libinput {
+                natural_scroll false
+                # this could be two_finger, edge, no_scroll or on_button_down
+                scroll_method two_finger
+                tap_to_click true
+                click_method button_areas
+                disable_while_typing false
+                accel_profile flat
+                accel_speed 0
+            }
+        }
+    }
+
+    rules [
+	type, keyboard, keyboard
+        type, pointer, trackpad
+    ]
+}
+
