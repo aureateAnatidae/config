@@ -4,7 +4,7 @@
     font-size: 16px;
 }
 
-#workspaces button {
+#tags button {
     padding: 8px;
     color: rgb(212, 212, 212);
     border-radius: 0px;
@@ -35,20 +35,19 @@ button {
 }
 
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
-#workspaces button:hover {
+#tags button:hover {
     background: transparent;
     box-shadow: inset 0 -4px rgba (212, 212, 212, 0.8);
 }
 
-/* Rhine names workspaces from 0, so Waybar flags two buttons as .active
-   (ID 1 and the one whose name is "1"). .visible is accurate, so use that. */
-#workspaces button.visible {
+#tags button.focused,
+#tags button.focused:nth-child(1) {
     background: transparent;
     background-color: rgba(255, 255, 255, 0.15);
     box-shadow: inset 0 -4px rgb(212, 212, 212);
 }
 
-#workspaces button.visible:nth-child(1) {
+#tags button.focused:nth-child(1)  {
     border-bottom-left-radius: 12px;
     border-top-left-radius: 12px;
 }

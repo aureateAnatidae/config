@@ -5,25 +5,21 @@
     // "width": 1280, // Waybar width
     "spacing": 0, // Gaps between modules (px)
     // Choose the order of the modules
-    "modules-left": ["hyprland/workspaces", "cpu", "memory", "temperature", "battery", "network"],
-    "modules-center": [],
+    "modules-left": ["river/tags", "cpu", "memory", "temperature", "battery", "network"],
+    "modules-center": ["river/window"],
     "modules-right": ["wireplumber", "backlight" , "clock"],
     "margin-bottom": 0,
 	"margin-top": 4,
 	"margin-left": 4,
 	"margin-right": 4 ,
     // Modules configuration
-    "hyprland/workspaces": {
-        "format": "{id}",
-        "all-outputs": true,
-        "persistent-workspaces": {
-            "*": [1, 2, 3, 4, 5, 6]
-        }
+    "river/tags": {
+        "num-tags": 6,
     },
-    // "river/window": {
-	// "format": "    {}",
-	// "max-length": 180
- //    },
+    "river/window": {
+	"format": "{}",
+	"max-length": 180
+    },
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
         "format-disconnected": "Disconnected ",
