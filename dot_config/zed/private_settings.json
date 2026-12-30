@@ -1,6 +1,30 @@
 {
-	"features": {
-		"edit_prediction_provider": "none"
+	"cli_default_open_behavior": "existing_window",
+	"project_panel": {
+		"dock": "left"
+	},
+	"outline_panel": {
+		"dock": "left"
+	},
+	"collaboration_panel": {
+		"dock": "left"
+	},
+	"agent": {
+		"default_profile": "write",
+  "default_model": {
+   "provider": "llama.cpp",
+   "model": "unsloth/Qwen2.5-Coder-7B-Instruct-128K-GGUF:Q4_K_M",
+   "enable_thinking": false
+  },
+  "dock": "right",
+		"favorite_models": [],
+		"model_parameters": []
+	},
+	"git_panel": {
+		"dock": "left"
+	},
+	"edit_predictions": {
+		"provider": "none"
 	},
 	"ensure_final_newline_on_save": false,
 	"remove_trailing_whitespace_on_save": false,
@@ -25,6 +49,7 @@
 		"C": {
 			"show_edit_predictions": false
 		},
+		"C++": { "tab_size": 4 },
 		"Python": {
 			"language_servers": ["ruff", "pylsp"],
 			"format_on_save": "off",
@@ -64,7 +89,7 @@
 		},
 
 		"TypeScript": {
-			"language_servers": ["biome"],
+			"language_servers": ["biome", "typescript-language-server"],
 			"formatter": { "language_server": { "name": "biome" } },
 			"code_actions_on_format": {
 				"source.fixAll.biome": true,
@@ -87,5 +112,23 @@
 		"CSS": { "formatter": { "language_server": { "name": "biome" } } },
 
 		"GraphQL": { "formatter": { "language_server": { "name": "biome" } } }
+	},
+	"lsp": {
+		"clangd": {},
+		"tinymist": {
+			"settings": {
+				"exportPdf": "onSave",
+				"outputPath": "$root/$name"
+			}
+		},
+		"rust-analyzer": {
+			"initialization_options": {
+				"hover": {
+					"show": {
+						"enumVariants": 50
+					}
+				}
+			}
+		}
 	}
 }
